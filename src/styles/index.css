@@ -112,26 +112,27 @@
   margin: 0 0 0 0;
   position: absolute;
   right: 24px;
-  top: 24px;
+  /* FW のナビ（PC はリンク、840px 以下はメニューボタン。高さ 56px / 540px 以下 48px）の下に置く */
+  top: 72px;
   width: 6%;
   max-width: 6%;
   @media screen and (max-width: 840px) {
     flex: none;
     right: 16px;
-    top: 16px;
+    top: 64px;
     width: 6%;
   }
   @media screen and (max-width: 540px) {
     flex: none;
     right: 8px;
-    top: 8px;
+    top: 52px;
     width: 8%;
     max-width: 8%;
   }
   @media screen and (max-width: 320px) {
     flex: none;
     right: 8px;
-    top: 8px;
+    top: 52px;
     width: 8%;
   }
 }
@@ -1309,8 +1310,34 @@ html.js-on .wb-nav:not(.is-shown):not(:focus-within) {
   transform: translateY(-100%);
   box-shadow: none;
 }
+/* トップページ FW：隠さずに、透明背景でリンク（840px 以下はメニューボタン）だけを HERO の上に出す。
+   ロゴは HERO 左上にあるので出さない。左右の余白は固定ナビと同じ（スクロールで切り替わっても位置が動かない）。
+   FW のナビは固定せずページと一緒に流す（固定のままだと、スクロール中に HERO のロゴマークと重なる）。
+   スクロールすると（is-shown）従来どおり背景色・ロゴ付きの固定ナビとして上から出る。 */
+@keyframes wbNavIn {
+  from {
+    transform: translateY(-100%);
+  }
+}
+html.js-on .wb-nav[data-nav]:not(.is-shown) {
+  background: transparent;
+  box-shadow: none;
+  position: absolute;
+  transform: none;
+  transition: none;
+}
+html.js-on .wb-nav[data-nav].is-shown {
+  animation: wbNavIn 0.4s cubic-bezier(0.4, 0.4, 0, 1);
+}
+/* 全要素共通の transition（global.css）で visibility が遅れて消えないよう、ここでは切る */
+html.js-on .wb-nav[data-nav]:not(.is-shown) .wb-nav__home,
+html.js-on .wb-nav[data-nav]:not(.is-shown) .wb-nav__logo {
+  transition: none;
+  visibility: hidden;
+}
 @media (prefers-reduced-motion: reduce) {
   .wb-nav {
+    animation: none !important;
     transition: none;
   }
 }
