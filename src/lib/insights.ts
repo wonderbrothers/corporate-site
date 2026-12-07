@@ -118,3 +118,10 @@ export async function getInsights(lang: Lang): Promise<Insight[]> {
 export async function hasInsights(lang: Lang): Promise<boolean> {
   return (await getInsights(lang)).length > 0;
 }
+
+/** 連載の表示名（日英共通の英語表記。ラベルに lang="en" を付けて出す） */
+export const SERIES_LABELS = {
+  design: "Design Insights",
+  business: "Product Business Insights",
+} as const;
+export type InsightSeries = keyof typeof SERIES_LABELS;

@@ -29,6 +29,9 @@ const insights = defineCollection({
     description: z.string().min(1), // 一覧・検索結果・SNS に出る要約
     heroAlt: z.string().min(1), // FV 画像の代替テキスト（画像に何が描かれているか）
     tags: z.array(z.string()).default([]),
+    // 連載。design = Design Insights（週次の動向）、business = Product Business Insights（事業・プロダクト・クリエイターの事例研究）。
+    // 一覧のカードと記事の上部にラベルで出す。省略時は design
+    series: z.enum(["design", "business"]).default("design"),
     draft: z.boolean().default(false), // true の間は公開日が来ても出さない
   }),
 });

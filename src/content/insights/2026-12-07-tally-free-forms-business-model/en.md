@@ -3,10 +3,11 @@ title: "Why can free forms become a business? Designing sharing, pricing, and op
 description: "We read the founder interview of the form builder Tally against its official pricing and fair use terms, and sort out the design that links free access, discovery through sharing, and demand for paid features, the conditions that support a small team's business, and the limits of what the numbers alone can tell us."
 heroAlt: "An illustration on a blue-gray background of three large leaf-like shapes spreading from a single ivory stem, one of them overlaid with a rust-colored shape, with a small yellow seed resting at the base."
 tags: ["Business models", "Pricing design", "Product development"]
+series: "business"
 draft: false
 ---
 
-Product Business Insights | Research reference date: December 7, 2026
+Research reference date: December 7, 2026
 
 How does a product that is genuinely usable for free generate revenue? The form builder Tally does not approach that question only in terms of "how much to strip out of the free tier." It combines the way forms get passed on to other people, the demand to publish under one's own brand, and handling for customers with heavy usage.
 

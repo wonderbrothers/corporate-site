@@ -146,6 +146,14 @@
   letter-spacing: 0.05em;
   padding: 2px 10px;
 }
+/* 連載ラベル（Design Insights / Product Business Insights）。どちらも同じグレーのバッジで、名前で見分ける（文字色との比は 4.5:1 以上） */
+.wb-ins-series {
+  background: var(--wb-gray);
+  border-radius: 999px;
+  color: var(--wb-cream);
+  letter-spacing: 0.05em;
+  padding: 2px 10px;
+}
 .wb-ins-tags {
   display: flex;
   flex-wrap: wrap;
@@ -389,6 +397,17 @@
   }
   & th {
     font-weight: var(--wb-fw-bold);
+  }
+  /* 表は折り返さずに横スクロールさせる（狭い画面で「Busin／ess」のように語の途中で割れないように）。
+     最後の列だけは説明文を置く想定で折り返し、最低幅を確保する */
+  & th,
+  & td {
+    white-space: nowrap;
+  }
+  & th:last-child,
+  & td:last-child {
+    min-width: 14em;
+    white-space: normal;
   }
 }
 

@@ -5,7 +5,7 @@
 import { Image } from 'astro:assets';
 import InsightsFrame from './InsightsFrame.astro';
 import { getCopy, rich, PATHS, type Lang } from '../lib/i18n';
-import { getInsights, insightPath } from '../lib/insights';
+import { getInsights, insightPath, SERIES_LABELS } from '../lib/insights';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -60,6 +60,7 @@ const otherHref = otherItems.length > 0 ? PATHS.insights[other] : PATHS.home[oth
                 </div>
                 <div class="wb-ins-card__body">
                   <p class="wb-ins-meta">
+                    <span class={`wb-ins-series wb-ins-series--${it.entry.data.series}`} lang="en">{SERIES_LABELS[it.entry.data.series]}</span>
                     <time datetime={it.dateISO}>{it.dateLabel}</time>
                     {!it.isPublished && <span class="wb-ins-meta__status">{it.entry.data.draft ? c.draft : c.scheduled}</span>}
                   </p>

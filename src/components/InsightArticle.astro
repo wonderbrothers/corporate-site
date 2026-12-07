@@ -6,7 +6,7 @@ import { Image, getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import InsightsFrame from './InsightsFrame.astro';
 import { getCopy, PATHS, type Lang } from '../lib/i18n';
-import { getInsights, insightPath, insightsIndexPath, type Insight } from '../lib/insights';
+import { getInsights, insightPath, insightsIndexPath, SERIES_LABELS, type Insight } from '../lib/insights';
 
 interface Props { lang: Lang; insight: Insight }
 const { lang, insight } = Astro.props;
@@ -73,6 +73,7 @@ const jsonLd = JSON.stringify({
       <h1 class="reveal wb-ins-article__title">{data.title}</h1>
       <div class="reveal wb-ins-article__meta">
         <p class="wb-ins-meta">
+          <span class={`wb-ins-series wb-ins-series--${data.series}`} lang="en">{SERIES_LABELS[data.series]}</span>
           <span class="wb-ins-meta__label">{c.published}</span>
           <time datetime={insight.dateISO}>{insight.dateLabel}</time>
           {!insight.isPublished && <span class="wb-ins-meta__status">{data.draft ? c.draft : c.scheduled}</span>}
